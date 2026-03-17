@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #ffd1dc, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#container {
+  text-align: center;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#content {
+  display: none;
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  animation: zoom 1s ease;
+}
+
+@keyframes zoom {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#message {
+  font-size: 20px;
+  color: #333;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <button onclick="startSurprise()">Click Me ❤️</button>
+
+  <div id="content">
+    <img src="walid.jpg.jpg">
+    <div id="message">walid tawal hta haja ma s3iba kolxi sahl ❤️</div>
+  </div>
+</div>
+
+<audio id="music" src="walid.jpg.jpg"></audio>
+
+<script>
+function startSurprise() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("content").style.display = "block";
+
+  // تشغيل الموسيقى
+  document.getElementById("music").play();
+
+  // ظهور الرسالة تدريجياً
+  setTimeout(() => {
+    document.getElementById("message").style.opacity = "1";
+  }, 1000);
+
+  // قلوب طايرة
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
